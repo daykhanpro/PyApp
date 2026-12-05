@@ -1,0 +1,15 @@
+[project]
+name = "sanagyc"
+version = "1.0.0"
+description = "Flet sanagyç programmasy"
+requires-python = ">=3.10"
+dependencies = ["flet"]
+
+[tool.flet]
+org = "com.oraz"
+product = "Sanagyç"
+company = "Oraz"
+copyright = "Copyright (C) 2026 Oraz"
+
+[tool.flet.app]
+path = "."
