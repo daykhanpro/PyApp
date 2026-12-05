@@ -1,0 +1,36 @@
+name: Build Flet APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kody ýükle
+        uses: actions/checkout@v4
+
+      - name: Python gurna
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Java gurna
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Flet gurna
+        run: pip install flet
+
+      - name: APK ýasa
+        run: flet build apk --verbose
+
+      - name: APK ýükle (Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sanagyc-apk
+          path: build/apk/*.apk
